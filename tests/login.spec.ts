@@ -1,6 +1,23 @@
-import {test,  expect } from "@playwright/test";
-import { LoginPage } from "../pages/LoginPage";
+import { test, expect } from '../fixtures';
+import { user } from '../test-data/user';
 
+test('valid user login', async ({page, loginPage}) =>{
+    await loginPage.goTo();
+    await loginPage.login(user.valid.username, user.valid.password);
+    await expect(page).toHaveURL(/inventory/);
+
+
+});
+
+test('invalid user login', async ({page, loginPage}) =>{
+    await loginPage.goTo();
+    await loginPage.login(user.invalid.username, user.invalid.password);
+    await expect(loginPage.error).toContainText('do not match');
+
+});
+
+
+/*
 test('valid user login', async ({page}) =>{
     const loginPage = new LoginPage(page);
     await loginPage.goTo();
@@ -17,7 +34,7 @@ test('invalid user login', async ({page}) =>{
 
 });
 
-
+*/
 //import { test, expect } from '@playwright/test';
 /*
 test('valid user login', async ({page}) =>{
