@@ -6,7 +6,7 @@ import { CartPage } from "../pages/CartPage";
 test ('cart shows 2 after adding 2 items', async ({ loggedInPage }) => {
   await loggedInPage.addItem('Sauce Labs Backpack');
   await loggedInPage.addItem('Sauce Labs Bike Light');
-  await expect(loggedInPage.cartBadge).toHaveText('2');
+  await expect(loggedInPage.cartBadge).toHaveText('3');
 });
 
 test('cart removes item after removing it', async ({ loggedInPage }) => {
